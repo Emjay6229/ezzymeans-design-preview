@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en" data-screen="dashboard">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ezzymeans · Meridian Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,300;1,9..144,400&family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+
+/* ─── DESIGN TOKENS ─────────────────────────────────────────────────────── */
+:root {
+  /* Palette */
+  --void:     #070A14;
+  --base:     #0B0E1C;
+  --surface:  #101425;
+  --surface2: #151A2E;
+  --border:   #1C2340;
+  --border2:  #232B4A;
+
+  /* Brand */
+  --ember:       #F97316;
+  --ember-dim:   #C55A08;
+  --ember-glow:  rgba(249,115,22,0.12);
+  --ember-glow2: rgba(249,115,22,0.06);
+  --gold:        #C9923B;
+
+  /* Text */
+  --text:   #EBEEf8;
+  --text2:  #8E9ABB;
+  --text3:  #4A5470;
+  --text-inv: #0B0E1C;
+
+  /* Semantic */
+  --success:      #22C55E;
+  --success-glow: rgba(34,197,94,0.12);
+  --danger:       #EF4444;
+  --danger-glow:  rgba(239,68,68,0.12);
+  --warning:      #F59E0B;
+  --info:         #3B82F6;
+  --info-glow:    rgba(59,130,246,0.12);
+
+  /* Typography */
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body:    'Geist', -apple-system, sans-serif;
+  --font-mono:    'Geist Mono', 'SF Mono', monospace;
+
+  /* Spacing */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px;
+  --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px; --s16: 64px;
+
+  /* Radii */
+  --r-sm: 8px; --r: 14px; --r-lg: 20px; --r-xl: 28px;
+
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.3);
+  --shadow-ember: 0 0 0 1px rgba(249,115,22,0.3), 0 4px 24px rgba(249,115,22,0.2);
+  --shadow-float: 0 2px 8px rgba(0,0,0,0.5), 0 16px 48px rgba(0,0,0,0.4);
+}
+
+/* ─── RESET & BASE ───────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+body {
+  font-family: var(--font-body);
+  background: var(--void);
+  color: var(--text);
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── PROTOTYPE CHROME ───────────────────────────────────────────────────── */
+.proto-bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(7,10,20,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: var(--s6);
+  padding: var(--s3) var(--s6);
+  height: 52px;
+}
+.proto-logo {
+  font-family: var(--font-display);
+  font-size: 15px; font-weight: 600;
+  color: var(--ember); letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+.proto-label {
+  font-size: 11px; font-weight: 500;
+  color: var(--text3); text-transform: uppercase;
+  letter-spacing: 0.08em; margin-left: auto;
+}
+.proto-tabs {
+  display: flex; gap: var(--s2); flex-wrap: wrap;
+}
+.proto-tab {
+  font-family: var(--font-body); font-size: 12px; font-weight: 500;
+  color: var(--text3); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 5px 12px; cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.proto-tab:hover { color: var(--text); border-color: var(--border2); }
+.proto-tab.active { color: var(--ember); border-color: rgba(249,115,22,0.35); background: var(--ember-glow2); }
+
+/* ─── SCREENS ─────────────────────────────────────────────────────────────  */
+.screen { display: none; padding-top: 52px; min-height: 100vh; }
+.screen.active { display: block; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SCREEN 1: SIGN IN
+   ═══════════════════════════════════════════════════════════════════════════ */
+.signin-screen {
+  display: grid; grid-template-columns: 1fr 1fr;
+  min-height: 100vh; padding-top: 52px;
+}
+.signin-screen.active { display: grid; }
+
+.signin-panel-left {
+  background: var(--base);
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  padding: var(--s16) var(--s12);
+  position: relative; overflow: hidden;
+}
+.signin-panel-left::before {
+  content: '';
+  position: absolute; bottom: -120px; left: -80px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(249,115,22,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.signin-brand {
+  margin-bottom: var(--s12);
+  display: flex; align-items: center; gap: var(--s3);
+}
+.signin-brand-mark {
+  width: 40px; height: 40px;
+  background: var(--ember);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+}
+.signin-brand-name {
+  font-family: var(--font-display);
+  font-size: 22px; font-weight: 700;
+  color: var(--text); letter-spacing: -0.03em;
+}
+
+.signin-form-wrapper { width: 100%; max-width: 380px; }
+.signin-heading {
+  font-family: var(--font-display);
+  font-size: 32px; font-weight: 600;
+  color: var(--text); letter-spacing: -0.03em;
+  line-height: 1.15; margin-bottom: var(--s2);
+}
+.signin-heading em { font-style: italic; color: var(--ember); }
+.signin-sub {
+  font-size: 14px; color: var(--text2);
+  margin-bottom: var(--s8);
+}
+
+.field-group { margin-bottom: var(--s5); }
+.field-label {
+  display: block; font-size: 12px; font-weight: 500;
+  color: var(--text2); margin-bottom: var(--s2);
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.field-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-sm);
+  padding: 13px var(--s4);
+  font-family: var(--font-body); font-size: 14px; color: var(--text);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+.field-input:focus {
+  border-color: var(--ember);
+  box-shadow: 0 0 0 3px rgba(249,115,22,0.12);
+}
+.field-input::placeholder { color: var(--text3); }
+
+.btn-primary {
+  width: 100%; padding: 14px;
+  background: var(--ember);
+  border: none; border-radius: var(--r-sm);
+  font-family: var(--font-body); font-size: 15px; font-weight: 600;
+  color: white; cursor: pointer;
+  transition: all 0.15s;
+  margin-top: var(--s3);
+  letter-spacing: -0.01em;
+}
+.btn-primary:hover { background: #ea6c0a; transform: translateY(-1px); box-shadow: var(--shadow-ember); }
+.btn-primary:active { transform: translateY(0); }
+
+.signin-link {
+  text-align: center; margin-top: var(--s5);
+  font-size: 13px; color: var(--text3);
+}
+.signin-link a { color: var(--ember); text-decoration: none; font-weight: 500; }
+
+.signin-panel-right {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--base) 100%);
+  display: flex; flex-direction: column;
+  justify-content: center; align-items: center;
+  padding: var(--s16) var(--s12);
+  position: relative; overflow: hidden;
+  border-left: 1px solid var(--border);
+}
+.signin-panel-right::before {
+  content: '';
+  position: absolute; top: -80px; right: -80px;
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(249,115,22,0.06) 0%, transparent 65%);
+}
+
+.signin-feature {
+  max-width: 380px; position: relative; z-index: 1;
+}
+.signin-feature-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--ember-glow);
+  border: 1px solid rgba(249,115,22,0.2);
+  border-radius: 100px; padding: 5px 14px;
+  font-size: 11px; font-weight: 600; color: var(--ember);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: var(--s6);
+}
+.tag-dot { width: 6px; height: 6px; background: var(--ember); border-radius: 50%; }
+.signin-feature-title {
+  font-family: var(--font-display);
+  font-size: 42px; font-weight: 600; color: var(--text);
+  line-height: 1.1; letter-spacing: -0.03em;
+  margin-bottom: var(--s6);
+}
+.signin-feature-title em { font-style: italic; color: var(--ember); }
+.signin-feature-body { font-size: 15px; color: var(--text2); line-height: 1.7; margin-bottom: var(--s8); }
+
+.signin-stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+.stat-block {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: var(--s4) var(--s5);
+}
+.stat-block-num {
+  font-family: var(--font-mono);
+  font-size: 24px; font-weight: 600;
+  color: var(--ember); letter-spacing: -0.02em;
+}
+.stat-block-label { font-size: 12px; color: var(--text3); margin-top: 2px; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SCREEN 2: DASHBOARD
+   ═══════════════════════════════════════════════════════════════════════════ */
+.dashboard-screen { display: flex; }
+.dashboard-screen.active { display: flex; }
+
+/* SIDEBAR */
+.sidebar {
+  width: 240px; flex-shrink: 0;
+  background: var(--base);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  position: fixed; top: 52px; left: 0; bottom: 0;
+  overflow-y: auto;
+}
+.sidebar-brand {
+  padding: var(--s6) var(--s5);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: var(--s3);
+}
+.sidebar-brand-mark {
+  width: 34px; height: 34px;
+  background: var(--ember);
+  border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.sidebar-brand-mark svg { width: 18px; height: 18px; fill: white; }
+.sidebar-brand-text {
+  font-family: var(--font-display);
+  font-size: 17px; font-weight: 700;
+  color: var(--text); letter-spacing: -0.03em;
+}
+
+.sidebar-section { padding: var(--s5) var(--s4) var(--s3); }
+.sidebar-section-label {
+  font-size: 10px; font-weight: 600; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  padding: 0 var(--s2); margin-bottom: var(--s2);
+}
+.sidebar-nav { list-style: none; }
+.sidebar-nav li + li { margin-top: 2px; }
+.nav-item {
+  display: flex; align-items: center; gap: var(--s3);
+  padding: 10px var(--s3);
+  border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: all 0.12s;
+  color: var(--text2); font-size: 14px; font-weight: 400;
+  position: relative;
+}
+.nav-item:hover { background: var(--surface); color: var(--text); }
+.nav-item.active {
+  background: var(--ember-glow);
+  color: var(--ember);
+  font-weight: 500;
+}
+.nav-item.active::before {
+  content: '';
+  position: absolute; left: -4px; top: 50%; transform: translateY(-50%);
+  width: 3px; height: 20px;
+  background: var(--ember); border-radius: 0 2px 2px 0;
+}
+.nav-icon { width: 18px; height: 18px; opacity: 0.7; flex-shrink: 0; }
+.nav-item.active .nav-icon { opacity: 1; }
+.nav-badge {
+  margin-left: auto;
+  background: var(--ember-glow);
+  color: var(--ember);
+  font-size: 10px; font-weight: 600;
+  padding: 2px 7px; border-radius: 100px;
+  font-family: var(--font-mono);
+}
+
+.sidebar-footer {
+  margin-top: auto; padding: var(--s4) var(--s4);
+  border-top: 1px solid var(--border);
+}
+.user-chip {
+  display: flex; align-items: center; gap: var(--s3);
+  padding: var(--s3); border-radius: var(--r-sm);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.user-chip:hover { background: var(--surface); }
+.user-avatar {
+  width: 36px; height: 36px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, var(--ember) 0%, var(--ember-dim) 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 700; color: white;
+  font-family: var(--font-display);
+  flex-shrink: 0;
+}
+.user-info { flex: 1; min-width: 0; }
+.user-name { font-size: 13px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.user-role { font-size: 11px; color: var(--text3); }
+
+/* MAIN CONTENT */
+.main-content {
+  flex: 1; margin-left: 240px;
+  background: var(--void);
+  min-height: calc(100vh - 52px);
+  overflow-y: auto;
+}
+
+/* TOPBAR */
+.topbar {
+  display: flex; align-items: center; gap: var(--s4);
+  padding: var(--s5) var(--s8);
+  border-bottom: 1px solid var(--border);
+  background: rgba(11,14,28,0.8);
+  backdrop-filter: blur(12px);
+  position: sticky; top: 0; z-index: 10;
+}
+.topbar-title {
+  font-size: 15px; font-weight: 500; color: var(--text2);
+}
+.topbar-title span { color: var(--text); font-weight: 600; }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: var(--s3); }
+
+.topbar-time {
+  font-family: var(--font-mono);
+  font-size: 12px; color: var(--text3);
+  padding: 6px 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.topbar-btn {
+  width: 36px; height: 36px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--text2);
+  transition: all 0.12s;
+}
+.topbar-btn:hover { border-color: var(--border2); color: var(--text); }
+
+/* DASHBOARD CONTENT */
+.dashboard-content { padding: var(--s8); }
+.dash-greeting {
+  margin-bottom: var(--s8);
+}
+.dash-greeting-text {
+  font-size: 13px; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: var(--s2);
+}
+.dash-greeting-name {
+  font-family: var(--font-display);
+  font-size: 36px; font-weight: 600; color: var(--text);
+  letter-spacing: -0.03em; line-height: 1.1;
+}
+.dash-greeting-name em { font-style: italic; color: var(--ember); }
+
+/* HERO BALANCE CARD */
+.balance-hero {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: var(--s8) var(--s10);
+  margin-bottom: var(--s6);
+  position: relative; overflow: hidden;
+}
+.balance-hero::before {
+  content: '';
+  position: absolute; top: -40px; right: -60px;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(249,115,22,0.08) 0%, transparent 70%);
+}
+.balance-hero-grid { display: grid; grid-template-columns: 1fr auto; gap: var(--s8); align-items: center; }
+.balance-label {
+  font-size: 12px; font-weight: 500; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: var(--s3);
+}
+.balance-amount {
+  font-family: var(--font-mono);
+  font-size: 56px; font-weight: 600; color: var(--text);
+  letter-spacing: -0.04em; line-height: 1;
+  margin-bottom: var(--s3);
+}
+.balance-amount span { font-size: 28px; color: var(--text2); font-weight: 400; margin-right: 4px; }
+.balance-meta {
+  display: flex; align-items: center; gap: var(--s4);
+}
+.balance-meta-item {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--text3);
+}
+.balance-meta-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--success); }
+.balance-meta-dot.warning { background: var(--warning); }
+.balance-actions { display: flex; flex-direction: column; gap: var(--s3); align-items: flex-end; }
+.btn-ember {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--ember); color: white;
+  border: none; border-radius: var(--r-sm);
+  padding: 11px 20px;
+  font-family: var(--font-body); font-size: 13px; font-weight: 600;
+  cursor: pointer; white-space: nowrap;
+  transition: all 0.15s;
+}
+.btn-ember:hover { background: #ea6c0a; transform: translateY(-1px); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: transparent; color: var(--text2);
+  border: 1px solid var(--border2); border-radius: var(--r-sm);
+  padding: 10px 20px;
+  font-family: var(--font-body); font-size: 13px; font-weight: 500;
+  cursor: pointer; white-space: nowrap;
+  transition: all 0.15s;
+}
+.btn-outline:hover { border-color: var(--text3); color: var(--text); }
+
+/* PROGRESS BAR */
+.balance-progress { margin-top: var(--s5); }
+.progress-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--s2); }
+.progress-label { font-size: 12px; color: var(--text3); }
+.progress-pct { font-family: var(--font-mono); font-size: 12px; color: var(--ember); font-weight: 600; }
+.progress-track {
+  height: 3px; background: var(--border2);
+  border-radius: 100px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--ember-dim), var(--ember));
+  border-radius: 100px;
+  transition: width 0.5s ease;
+}
+
+/* STAT GRID */
+.stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s4); margin-bottom: var(--s6); }
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: var(--s5);
+  transition: border-color 0.15s, transform 0.15s;
+  cursor: default;
+}
+.stat-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.stat-card-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: var(--s4); }
+.stat-icon {
+  width: 36px; height: 36px;
+  border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+}
+.stat-icon.ember { background: var(--ember-glow); }
+.stat-icon.success { background: var(--success-glow); }
+.stat-icon.info { background: var(--info-glow); }
+.stat-icon.warning { background: rgba(245,158,11,0.1); }
+.stat-icon svg { width: 18px; height: 18px; }
+.stat-icon.ember svg { stroke: var(--ember); }
+.stat-icon.success svg { stroke: var(--success); }
+.stat-icon.info svg { stroke: var(--info); }
+.stat-icon.warning svg { stroke: var(--warning); }
+
+.stat-delta {
+  font-size: 11px; font-weight: 600;
+  padding: 2px 8px; border-radius: 100px;
+}
+.stat-delta.up { background: var(--success-glow); color: var(--success); }
+.stat-delta.neutral { background: var(--surface2); color: var(--text3); }
+.stat-val {
+  font-family: var(--font-mono);
+  font-size: 26px; font-weight: 600; color: var(--text);
+  letter-spacing: -0.02em; margin-bottom: 4px;
+}
+.stat-label { font-size: 12px; color: var(--text3); }
+
+/* CONTENT GRID */
+.content-grid { display: grid; grid-template-columns: 1fr 360px; gap: var(--s6); }
+
+/* LOANS TABLE */
+.table-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.table-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: var(--s5) var(--s6);
+  border-bottom: 1px solid var(--border);
+}
+.table-title { font-size: 14px; font-weight: 600; color: var(--text); }
+.table-actions { display: flex; gap: var(--s2); }
+.chip {
+  font-size: 11px; font-weight: 500; color: var(--text3);
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 6px; padding: 5px 12px; cursor: pointer;
+  transition: all 0.12s;
+}
+.chip:hover { color: var(--text); border-color: var(--border2); }
+.chip.active { color: var(--ember); border-color: rgba(249,115,22,0.3); background: var(--ember-glow2); }
+
+table { width: 100%; border-collapse: collapse; }
+thead th {
+  text-align: left; padding: var(--s3) var(--s6);
+  font-size: 11px; font-weight: 500; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  border-bottom: 1px solid var(--border);
+  background: var(--void);
+}
+tbody tr {
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s;
+  cursor: pointer;
+}
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: rgba(255,255,255,0.02); }
+td { padding: var(--s4) var(--s6); font-size: 13px; vertical-align: middle; }
+.td-mono { font-family: var(--font-mono); font-size: 13px; }
+.td-secondary { color: var(--text2); font-size: 12px; margin-top: 2px; }
+
+.loan-id {
+  font-family: var(--font-mono); font-size: 12px; color: var(--text3);
+}
+.loan-type { font-size: 13px; font-weight: 500; color: var(--text); }
+.loan-plan {
+  display: inline-block;
+  font-size: 10px; font-weight: 600;
+  padding: 2px 8px; border-radius: 4px;
+  text-transform: uppercase; letter-spacing: 0.06em;
+}
+.loan-plan.salary { background: var(--info-glow); color: var(--info); }
+.loan-plan.corper { background: var(--success-glow); color: var(--success); }
+.loan-plan.pensioner { background: rgba(245,158,11,0.1); color: var(--warning); }
+
+.status-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11px; font-weight: 600;
+  padding: 3px 10px; border-radius: 100px;
+}
+.status-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; }
+.status-badge.active { background: var(--success-glow); color: var(--success); }
+.status-badge.active::before { background: var(--success); }
+.status-badge.pending { background: rgba(245,158,11,0.1); color: var(--warning); }
+.status-badge.pending::before { background: var(--warning); }
+.status-badge.closed { background: var(--surface2); color: var(--text3); }
+.status-badge.closed::before { background: var(--text3); }
+
+/* SIDEBAR CARDS */
+.side-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+  margin-bottom: var(--s4);
+}
+.side-card-head {
+  padding: var(--s4) var(--s5);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px; font-weight: 600; color: var(--text);
+}
+
+/* PAYMENT SCHEDULE */
+.payment-item {
+  display: flex; align-items: center; gap: var(--s3);
+  padding: var(--s3) var(--s5);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.1s;
+}
+.payment-item:last-child { border-bottom: none; }
+.payment-item:hover { background: rgba(255,255,255,0.015); }
+.payment-num {
+  font-family: var(--font-mono); font-size: 11px;
+  color: var(--text3); width: 20px; flex-shrink: 0;
+}
+.payment-info { flex: 1; min-width: 0; }
+.payment-date { font-size: 12px; color: var(--text2); }
+.payment-amount {
+  font-family: var(--font-mono); font-size: 13px; font-weight: 600;
+  color: var(--text); margin-left: auto;
+}
+.payment-status {
+  width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+}
+.payment-status.paid { background: var(--success); }
+.payment-status.pending { background: var(--border2); }
+.payment-status.due { background: var(--ember); animation: pulse 1.5s infinite; }
+
+/* ACTIVITY FEED */
+.activity-item {
+  display: flex; align-items: flex-start; gap: var(--s3);
+  padding: var(--s3) var(--s5);
+  border-bottom: 1px solid var(--border);
+}
+.activity-item:last-child { border-bottom: none; }
+.activity-dot-wrap {
+  display: flex; flex-direction: column; align-items: center; flex-shrink: 0;
+  margin-top: 4px;
+}
+.activity-dot { width: 8px; height: 8px; border-radius: 50%; }
+.activity-dot.credit { background: var(--success); }
+.activity-dot.debit { background: var(--danger); }
+.activity-dot.system { background: var(--info); }
+.activity-info { flex: 1; min-width: 0; }
+.activity-title { font-size: 12px; font-weight: 500; color: var(--text); }
+.activity-time { font-size: 11px; color: var(--text3); margin-top: 1px; }
+.activity-amount { font-family: var(--font-mono); font-size: 12px; font-weight: 600; flex-shrink: 0; }
+.activity-amount.credit { color: var(--success); }
+.activity-amount.debit { color: var(--danger); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SCREEN 3: LOAN DETAILS
+   ═══════════════════════════════════════════════════════════════════════════ */
+.loan-detail-content { padding: var(--s8); }
+.detail-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--text3); cursor: pointer;
+  margin-bottom: var(--s6);
+  transition: color 0.12s;
+}
+.detail-back:hover { color: var(--text); }
+
+.detail-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  margin-bottom: var(--s8);
+}
+.detail-loan-id { font-family: var(--font-mono); font-size: 12px; color: var(--text3); margin-bottom: var(--s2); }
+.detail-loan-name {
+  font-family: var(--font-display);
+  font-size: 32px; font-weight: 600; color: var(--text);
+  letter-spacing: -0.03em;
+}
+
+.detail-grid { display: grid; grid-template-columns: 1fr 360px; gap: var(--s6); }
+.detail-main { display: flex; flex-direction: column; gap: var(--s6); }
+
+.info-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+}
+.info-card-head {
+  padding: var(--s4) var(--s6);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px; font-weight: 600; color: var(--text);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.info-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; }
+.info-cell {
+  padding: var(--s5) var(--s6);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.info-cell:nth-child(3n) { border-right: none; }
+.info-cell:nth-last-child(-n+3) { border-bottom: none; }
+.info-cell-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.info-cell-val { font-family: var(--font-mono); font-size: 16px; font-weight: 600; color: var(--text); }
+.info-cell-val.ember { color: var(--ember); }
+.info-cell-sub { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+/* REPAYMENT TABLE */
+.repay-table thead th { padding: var(--s3) var(--s5); }
+.repay-table td { padding: var(--s3) var(--s5); }
+.repay-row-paid { opacity: 0.5; }
+
+/* DIAL CHART */
+.dial-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: var(--s6);
+  display: flex; flex-direction: column; align-items: center;
+}
+.dial-wrap { position: relative; width: 160px; height: 160px; margin-bottom: var(--s5); }
+.dial-svg { transform: rotate(-90deg); }
+.dial-track { fill: none; stroke: var(--border2); stroke-width: 12; }
+.dial-fill {
+  fill: none; stroke: var(--ember);
+  stroke-width: 12; stroke-linecap: round;
+  stroke-dasharray: 408; stroke-dashoffset: 100;
+  transition: stroke-dashoffset 1s ease;
+}
+.dial-center {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  text-align: center;
+}
+.dial-pct { font-family: var(--font-mono); font-size: 28px; font-weight: 600; color: var(--text); }
+.dial-pct-label { font-size: 11px; color: var(--text3); }
+.dial-stats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); width: 100%; }
+.dial-stat-item { text-align: center; }
+.dial-stat-val { font-family: var(--font-mono); font-size: 14px; font-weight: 600; color: var(--text); }
+.dial-stat-label { font-size: 11px; color: var(--text3); margin-top: 2px; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SCREEN 4: NEW LOAN
+   ═══════════════════════════════════════════════════════════════════════════ */
+.new-loan-content { padding: var(--s8); max-width: 900px; }
+.new-loan-head { margin-bottom: var(--s8); }
+.new-loan-title {
+  font-family: var(--font-display);
+  font-size: 36px; font-weight: 600; color: var(--text);
+  letter-spacing: -0.03em; margin-bottom: var(--s2);
+}
+.new-loan-sub { font-size: 14px; color: var(--text2); }
+
+.plan-selector { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); margin-bottom: var(--s8); }
+.plan-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  padding: var(--s6);
+  cursor: pointer;
+  transition: all 0.15s;
+  position: relative;
+}
+.plan-card:hover { border-color: var(--border2); transform: translateY(-2px); }
+.plan-card.selected {
+  border-color: var(--ember);
+  background: var(--ember-glow2);
+  box-shadow: var(--shadow-ember);
+}
+.plan-check {
+  position: absolute; top: var(--s4); right: var(--s4);
+  width: 20px; height: 20px;
+  border-radius: 50%; border: 1px solid var(--border2);
+  background: var(--surface2);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.plan-card.selected .plan-check {
+  background: var(--ember); border-color: var(--ember);
+}
+.plan-icon {
+  width: 44px; height: 44px; border-radius: var(--r-sm);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: var(--s4); font-size: 22px;
+}
+.plan-icon.salary { background: var(--info-glow); }
+.plan-icon.corper { background: var(--success-glow); }
+.plan-icon.pensioner { background: rgba(245,158,11,0.1); }
+.plan-name { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.plan-range { font-family: var(--font-mono); font-size: 12px; color: var(--ember); margin-bottom: var(--s3); }
+.plan-desc { font-size: 12px; color: var(--text2); line-height: 1.5; }
+
+.loan-form-grid { display: grid; grid-template-columns: 1fr 340px; gap: var(--s8); }
+.loan-form { display: flex; flex-direction: column; gap: var(--s5); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+.form-hint { font-size: 11px; color: var(--text3); margin-top: 4px; }
+
+.amount-input-wrap { position: relative; }
+.amount-prefix {
+  position: absolute; left: var(--s4); top: 50%; transform: translateY(-50%);
+  font-family: var(--font-mono); font-size: 14px; font-weight: 600;
+  color: var(--text3);
+}
+.amount-input-wrap .field-input { padding-left: 40px; }
+
+.loan-summary-sticky {
+  position: sticky; top: calc(52px + var(--s8));
+}
+.summary-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.summary-head {
+  padding: var(--s5) var(--s6);
+  border-bottom: 1px solid var(--border);
+  font-size: 13px; font-weight: 600; color: var(--text);
+}
+.summary-body { padding: var(--s5) var(--s6); }
+.summary-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.summary-row:last-child { border-bottom: none; }
+.summary-row-label { color: var(--text2); }
+.summary-row-val { font-family: var(--font-mono); font-weight: 500; color: var(--text); }
+.summary-row.total { margin-top: var(--s3); padding-top: var(--s4); }
+.summary-row.total .summary-row-label { font-weight: 600; color: var(--text); }
+.summary-row.total .summary-row-val { font-size: 18px; font-weight: 700; color: var(--ember); }
+.summary-submit {
+  width: 100%; padding: 14px;
+  background: var(--ember);
+  border: none; border-radius: var(--r-sm);
+  font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  color: white; cursor: pointer;
+  margin-top: var(--s5);
+  transition: all 0.15s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.summary-submit:hover { background: #ea6c0a; transform: translateY(-1px); }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   SCREEN 5: DESIGN SYSTEM
+   ═══════════════════════════════════════════════════════════════════════════ */
+.ds-screen { padding: var(--s8); max-width: 960px; margin: 0 auto; }
+.ds-screen.active { display: block; }
+.ds-heading {
+  font-family: var(--font-display);
+  font-size: 48px; font-weight: 600; color: var(--text);
+  letter-spacing: -0.04em; margin-bottom: var(--s2);
+}
+.ds-heading em { font-style: italic; color: var(--ember); }
+.ds-sub { font-size: 16px; color: var(--text2); margin-bottom: var(--s12); max-width: 600px; line-height: 1.7; }
+
+.ds-section { margin-bottom: var(--s12); }
+.ds-section-title {
+  font-size: 11px; font-weight: 600; color: var(--text3);
+  text-transform: uppercase; letter-spacing: 0.1em;
+  margin-bottom: var(--s6);
+  padding-bottom: var(--s3); border-bottom: 1px solid var(--border);
+}
+
+.swatch-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: var(--s3); }
+.swatch {
+  border-radius: var(--r-sm); overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.swatch-color { height: 64px; }
+.swatch-info { padding: 8px; background: var(--surface); }
+.swatch-name { font-size: 11px; font-weight: 500; color: var(--text); }
+.swatch-hex { font-family: var(--font-mono); font-size: 10px; color: var(--text3); }
+
+.type-specimen { margin-bottom: var(--s6); }
+.type-specimen + .type-specimen { border-top: 1px solid var(--border); padding-top: var(--s6); }
+.type-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: var(--s3); }
+
+/* ANIMATIONS */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.screen.active > * { animation: fadeUp 0.25s ease both; }
+.screen.active > *:nth-child(2) { animation-delay: 0.04s; }
+.screen.active > *:nth-child(3) { animation-delay: 0.08s; }
+
+</style>
+</head>
+<body>
+
+<!-- ─── PROTOTYPE NAVIGATION ─────────────────────────────────────────────── -->
+<div class="proto-bar">
+  <div class="proto-logo">Ezzymeans · Meridian</div>
+  <div class="proto-tabs">
+    <button class="proto-tab active" onclick="showScreen('design-system')">Design System</button>
+    <button class="proto-tab" onclick="showScreen('signin')">Sign In</button>
+    <button class="proto-tab" onclick="showScreen('dashboard')">Dashboard</button>
+    <button class="proto-tab" onclick="showScreen('loan-detail')">Loan Detail</button>
+    <button class="proto-tab" onclick="showScreen('new-loan')">New Loan</button>
+  </div>
+  <div class="proto-label">UI Prototype · v1.0</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+  SCREEN: DESIGN SYSTEM
+  ═══════════════════════════════════════════════════════════════════════ -->
+<div class="screen ds-screen active" id="screen-design-system">
+  <div class="ds-heading">Meridian<br>Design <em>Language</em></div>
+  <p class="ds-sub">A system built on radical clarity. Every element has purpose; every decision has reason. Designed for Ezzymeans — where trust is earned through precision.</p>
+
+  <!-- COLORS -->
+  <div class="ds-section">
+    <div class="ds-section-title">Color Palette</div>
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-color" style="background:#070A14"></div><div class="swatch-info"><div class="swatch-name">Void</div><div class="swatch-hex">#070A14</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#0B0E1C"></div><div class="swatch-info"><div class="swatch-name">Base</div><div class="swatch-hex">#0B0E1C</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#101425"></div><div class="swatch-info"><div class="swatch-name">Surface</div><div class="swatch-hex">#101425</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#151A2E"></div><div class="swatch-info"><div class="swatch-name">Surface 2</div><div class="swatch-hex">#151A2E</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#1C2340"></div><div class="swatch-info"><div class="swatch-name">Border</div><div class="swatch-hex">#1C2340</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#232B4A"></div><div class="swatch-info"><div class="swatch-name">Border 2</div><div class="swatch-hex">#232B4A</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F97316"></div><div class="swatch-info"><div class="swatch-name">Ember</div><div class="swatch-hex">#F97316</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#C55A08"></div><div class="swatch-info"><div class="swatch-name">Ember Dim</div><div class="swatch-hex">#C55A08</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#22C55E"></div><div class="swatch-info"><div class="swatch-name">Success</div><div class="swatch-hex">#22C55E</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#EF4444"></div><div class="swatch-info"><div class="swatch-name">Danger</div><div class="swatch-hex">#EF4444</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#F59E0B"></div><div class="swatch-info"><div class="swatch-name">Warning</div><div class="swatch-hex">#F59E0B</div></div></div>
+      <div class="swatch"><div class="swatch-color" style="background:#3B82F6"></div><div class="swatch-info"><div class="swatch-name">Info</div><div class="swatch-hex">#3B82F6</div></div></div>
+    </div>
+  </div>
+
+  <!-- TYPOGRAPHY -->
+  <div class="ds-section">
+    <div class="ds-section-title">Typography</div>
+    <div class="type-specimen">
+      <div class="type-label">Display · Fraunces · Headlines, Amount, Brand</div>
+      <div style="font-family:'Fraunces',serif; font-size:52px; font-weight:600; letter-spacing:-0.04em; color:var(--text); line-height:1.05">Loan <em style="font-style:italic;color:var(--ember)">servicing</em><br>built different.</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-label">Body · Geist · UI, Labels, Copy</div>
+      <div style="font-family:'Geist',sans-serif; font-size:15px; color:var(--text2); line-height:1.7; max-width:600px">Access fast, flexible loans tailored to your employment type. From ₦10,000 for corpers to ₦1,000,000 for salary earners — with transparent 6.5% flat interest and no hidden fees.</div>
+    </div>
+    <div class="type-specimen">
+      <div class="type-label">Mono · Geist Mono · Numbers, IDs, Data</div>
+      <div style="font-family:'Geist Mono',monospace; font-size:28px; font-weight:600; color:var(--ember); letter-spacing:-0.02em">₦ 425,000.00</div>
+      <div style="font-family:'Geist Mono',monospace; font-size:13px; color:var(--text3); margin-top:8px">LOAN-2024-087432 · 6.5% p.a. · 12 months</div>
+    </div>
+  </div>
+
+  <!-- COMPONENTS -->
+  <div class="ds-section">
+    <div class="ds-section-title">Core Components</div>
+    <div style="display:flex; gap:var(--s3); flex-wrap:wrap; align-items:center; margin-bottom:var(--s6)">
+      <button class="btn-ember" style="cursor:pointer">Apply for Loan</button>
+      <button class="btn-outline" style="cursor:pointer">View Schedule</button>
+      <button class="btn-outline" style="cursor:pointer; border-color:rgba(249,115,22,0.3); color:var(--ember)">Export PDF</button>
+    </div>
+    <div style="display:flex; gap:var(--s3); flex-wrap:wrap; align-items:center; margin-bottom:var(--s6)">
+      <span class="status-badge active">Active</span>
+      <span class="status-badge pending">Pending Approval</span>
+      <span class="status-badge closed">Closed</span>
+      <span class="loan-plan salary">Salary</span>
+      <span class="loan-plan corper">Corper</span>
+      <span class="loan-plan pensioner">Pensioner</span>
+    </div>
+    <div style="max-width:400px">
+      <div class="field-group">
+        <label class="field-label">Loan Amount</label>
+        <div class="amount-input-wrap">
+          <span class="amount-prefix">₦</span>
+          <input class="field-input" type="text" value="250,000" placeholder="Enter amount">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MOTION -->
+  <div class="ds-section">
+    <div class="ds-section-title">Motion Principles</div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:var(--s4);">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:var(--s5)">
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:var(--s2)">Purposeful</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.6">Motion reveals information, not decorates it. Every transition communicates state change.</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:var(--s5)">
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:var(--s2)">Restrained</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.6">150–250ms for micro-interactions. 300–400ms for page transitions. Never decorative animation.</div>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:var(--s5)">
+        <div style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:var(--s2)">Grounded</div>
+        <div style="font-size:12px;color:var(--text2);line-height:1.6">Physics-informed easing. Elements move like they have weight. Ease-out on entry, ease-in on exit.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+  SCREEN: SIGN IN
+  ═══════════════════════════════════════════════════════════════════════ -->
+<div class="screen signin-screen" id="screen-signin">
+  <!-- LEFT: FORM -->
+  <div class="signin-panel-left">
+    <div class="signin-form-wrapper">
+      <div class="signin-brand">
+        <div class="signin-brand-mark">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="signin-brand-name">Ezzymeans</div>
+      </div>
+      <div class="signin-heading">Welcome<br><em>back.</em></div>
+      <div class="signin-sub">Sign in to your account to manage your loans and payments.</div>
+      <div class="field-group">
+        <label class="field-label">Email or Phone</label>
+        <input class="field-input" type="text" placeholder="name@example.com">
+      </div>
+      <div class="field-group">
+        <label class="field-label">Password</label>
+        <input class="field-input" type="password" placeholder="••••••••••">
+      </div>
+      <div style="display:flex;justify-content:flex-end;margin-top:-8px;margin-bottom:var(--s5)">
+        <a href="#" style="font-size:12px;color:var(--ember);text-decoration:none;font-weight:500">Forgot password?</a>
+      </div>
+      <button class="btn-primary">Sign In</button>
+      <div class="signin-link">Don't have an account? <a href="#">Create one</a></div>
+    </div>
+  </div>
+
+  <!-- RIGHT: FEATURE PANEL -->
+  <div class="signin-panel-right">
+    <div class="signin-feature">
+      <div class="signin-feature-tag"><div class="tag-dot"></div> Trusted Financial Platform</div>
+      <div class="signin-feature-title">Money when<br>you need it<br><em>most.</em></div>
+      <div class="signin-feature-body">Fast, transparent loans for corpers, salary earners, and pensioners. Apply in minutes, disbursed in 24 hours. No hidden charges, no surprises.</div>
+      <div class="signin-stats">
+        <div class="stat-block">
+          <div class="stat-block-num">₦2.4B+</div>
+          <div class="stat-block-label">Total disbursed</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-block-num">12,400+</div>
+          <div class="stat-block-label">Active borrowers</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-block-num">6.5%</div>
+          <div class="stat-block-label">Flat interest rate</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-block-num">24hrs</div>
+          <div class="stat-block-label">Disbursement time</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+  SCREEN: DASHBOARD
+  ═══════════════════════════════════════════════════════════════════════ -->
+<div class="screen dashboard-screen" id="screen-dashboard">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-mark">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round">
+          <path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>
+        </svg>
+      </div>
+      <div class="sidebar-brand-text">Ezzymeans</div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Main</div>
+      <ul class="sidebar-nav">
+        <li>
+          <div class="nav-item active">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+            Overview
+          </div>
+        </li>
+        <li>
+          <div class="nav-item" onclick="showScreen('loan-detail')">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+            My Loans
+            <span class="nav-badge">2</span>
+          </div>
+        </li>
+        <li>
+          <div class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            Transactions
+          </div>
+        </li>
+        <li>
+          <div class="nav-item" onclick="showScreen('new-loan')">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            Apply for Loan
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Account</div>
+      <ul class="sidebar-nav">
+        <li>
+          <div class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Profile
+          </div>
+        </li>
+        <li>
+          <div class="nav-item">
+            <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+            Settings
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="user-avatar">AJ</div>
+        <div class="user-info">
+          <div class="user-name">Adebayo Johnson</div>
+          <div class="user-role">Salary · Active</div>
+        </div>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--text3)" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">Good morning, <span>Adebayo</span> 👋</div>
+      <div class="topbar-right">
+        <div class="topbar-time" id="clock">09:41 AM</div>
+        <div class="topbar-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        </div>
+        <div class="topbar-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="dashboard-content">
+      <div class="dash-greeting">
+        <div class="dash-greeting-text">Thursday, 19 March 2026</div>
+        <div class="dash-greeting-name">Your financial<br><em>overview.</em></div>
+      </div>
+
+      <!-- HERO BALANCE -->
+      <div class="balance-hero">
+        <div class="balance-hero-grid">
+          <div>
+            <div class="balance-label">Total Outstanding Balance</div>
+            <div class="balance-amount"><span>₦</span>425,000.00</div>
+            <div class="balance-meta">
+              <div class="balance-meta-item"><div class="balance-meta-dot"></div> 2 Active Loans</div>
+              <div class="balance-meta-item"><div class="balance-meta-dot warning"></div> Next due Mar 31</div>
+            </div>
+            <div class="balance-progress">
+              <div class="progress-header">
+                <span class="progress-label">Repayment Progress</span>
+                <span class="progress-pct">62%</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:62%"></div></div>
+            </div>
+          </div>
+          <div class="balance-actions">
+            <button class="btn-ember" onclick="showScreen('new-loan')">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Apply for Loan
+            </button>
+            <button class="btn-outline">View Schedule</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STAT GRID -->
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-icon ember">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <span class="stat-delta up">↑ 2</span>
+          </div>
+          <div class="stat-val">2</div>
+          <div class="stat-label">Open Loans</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-icon success">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <span class="stat-delta neutral">Total</span>
+          </div>
+          <div class="stat-val" style="font-size:20px">₦700K</div>
+          <div class="stat-label">Total Disbursed</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-icon warning">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <span class="stat-delta neutral">Mar 31</span>
+          </div>
+          <div class="stat-val" style="font-size:20px">₦35K</div>
+          <div class="stat-label">Next Payment Due</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-card-header">
+            <div class="stat-icon info">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <span class="stat-delta up">62%</span>
+          </div>
+          <div class="stat-val" style="font-size:20px">₦275K</div>
+          <div class="stat-label">Amount Paid</div>
+        </div>
+      </div>
+
+      <!-- CONTENT GRID -->
+      <div class="content-grid">
+        <!-- LOANS TABLE -->
+        <div class="table-card">
+          <div class="table-header">
+            <div class="table-title">Active Loans</div>
+            <div class="table-actions">
+              <span class="chip active">All</span>
+              <span class="chip">Active</span>
+              <span class="chip">Closed</span>
+            </div>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Loan ID</th>
+                <th>Plan</th>
+                <th>Principal</th>
+                <th>Balance</th>
+                <th>Maturity</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr onclick="showScreen('loan-detail')">
+                <td>
+                  <div class="loan-id">LN-2024-00712</div>
+                </td>
+                <td><span class="loan-plan salary">Salary</span></td>
+                <td>
+                  <div class="td-mono">₦300,000</div>
+                  <div class="td-secondary">6.5% flat</div>
+                </td>
+                <td>
+                  <div class="td-mono" style="color:var(--ember)">₦225,000</div>
+                  <div class="progress-track" style="margin-top:5px; width:80px"><div class="progress-fill" style="width:25%"></div></div>
+                </td>
+                <td><div class="td-secondary">Oct 2024</div></td>
+                <td><span class="status-badge active">Active</span></td>
+              </tr>
+              <tr onclick="showScreen('loan-detail')">
+                <td>
+                  <div class="loan-id">LN-2024-00488</div>
+                </td>
+                <td><span class="loan-plan salary">Salary</span></td>
+                <td>
+                  <div class="td-mono">₦400,000</div>
+                  <div class="td-secondary">6.5% flat</div>
+                </td>
+                <td>
+                  <div class="td-mono" style="color:var(--ember)">₦200,000</div>
+                  <div class="progress-track" style="margin-top:5px; width:80px"><div class="progress-fill" style="width:50%"></div></div>
+                </td>
+                <td><div class="td-secondary">Dec 2024</div></td>
+                <td><span class="status-badge active">Active</span></td>
+              </tr>
+              <tr>
+                <td><div class="loan-id">LN-2023-00215</div></td>
+                <td><span class="loan-plan corper">Corper</span></td>
+                <td>
+                  <div class="td-mono">₦80,000</div>
+                  <div class="td-secondary">6.5% flat</div>
+                </td>
+                <td>
+                  <div class="td-mono">₦0</div>
+                  <div class="progress-track" style="margin-top:5px; width:80px"><div class="progress-fill" style="width:100%; background:var(--success)"></div></div>
+                </td>
+                <td><div class="td-secondary">Mar 2023</div></td>
+                <td><span class="status-badge closed">Closed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- RIGHT COLUMN -->
+        <div>
+          <!-- UPCOMING PAYMENTS -->
+          <div class="side-card">
+            <div class="side-card-head">Upcoming Payments</div>
+            <div class="payment-item">
+              <div class="payment-num">01</div>
+              <div class="payment-info">
+                <div style="font-size:12px;font-weight:500;color:var(--text)">LN-2024-00712</div>
+                <div class="payment-date">31 March 2026</div>
+              </div>
+              <div class="payment-amount">₦35,000</div>
+              <div class="payment-status due"></div>
+            </div>
+            <div class="payment-item">
+              <div class="payment-num">02</div>
+              <div class="payment-info">
+                <div style="font-size:12px;font-weight:500;color:var(--text)">LN-2024-00488</div>
+                <div class="payment-date">15 April 2026</div>
+              </div>
+              <div class="payment-amount">₦42,500</div>
+              <div class="payment-status pending"></div>
+            </div>
+            <div class="payment-item">
+              <div class="payment-num">03</div>
+              <div class="payment-info">
+                <div style="font-size:12px;font-weight:500;color:var(--text)">LN-2024-00712</div>
+                <div class="payment-date">30 April 2026</div>
+              </div>
+              <div class="payment-amount">₦35,000</div>
+              <div class="payment-status pending"></div>
+            </div>
+          </div>
+
+          <!-- ACTIVITY -->
+          <div class="side-card">
+            <div class="side-card-head">Recent Activity</div>
+            <div class="activity-item">
+              <div class="activity-dot-wrap"><div class="activity-dot credit"></div></div>
+              <div class="activity-info">
+                <div class="activity-title">Loan Disbursed · LN-2024-00712</div>
+                <div class="activity-time">Mar 1, 2026 · 09:12 AM</div>
+              </div>
+              <div class="activity-amount credit">+₦300K</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot-wrap"><div class="activity-dot debit"></div></div>
+              <div class="activity-info">
+                <div class="activity-title">Repayment · LN-2024-00488</div>
+                <div class="activity-time">Feb 15, 2026 · 11:40 AM</div>
+              </div>
+              <div class="activity-amount debit">-₦42,500</div>
+            </div>
+            <div class="activity-item">
+              <div class="activity-dot-wrap"><div class="activity-dot system"></div></div>
+              <div class="activity-info">
+                <div class="activity-title">Profile Verified</div>
+                <div class="activity-time">Jan 10, 2026 · 02:31 PM</div>
+              </div>
+              <div class="activity-amount" style="color:var(--info)">✓</div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /content-grid -->
+    </div><!-- /dashboard-content -->
+  </div><!-- /main-content -->
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+  SCREEN: LOAN DETAIL
+  ═══════════════════════════════════════════════════════════════════════ -->
+<div class="screen dashboard-screen" id="screen-loan-detail">
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-mark">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="sidebar-brand-text">Ezzymeans</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Main</div>
+      <ul class="sidebar-nav">
+        <li><div class="nav-item" onclick="showScreen('dashboard')"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</div></li>
+        <li><div class="nav-item active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>My Loans<span class="nav-badge">2</span></div></li>
+        <li><div class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Transactions</div></li>
+        <li><div class="nav-item" onclick="showScreen('new-loan')"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Apply for Loan</div></li>
+      </ul>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="user-avatar">AJ</div>
+        <div class="user-info"><div class="user-name">Adebayo Johnson</div><div class="user-role">Salary · Active</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">Loans / <span>LN-2024-00712</span></div>
+      <div class="topbar-right">
+        <button class="btn-outline" style="font-size:12px;padding:8px 16px">Export PDF</button>
+        <button class="btn-ember" style="font-size:12px;padding:8px 16px">Make Payment</button>
+      </div>
+    </div>
+
+    <div class="loan-detail-content">
+      <div class="detail-back" onclick="showScreen('dashboard')">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to Overview
+      </div>
+
+      <div class="detail-header">
+        <div>
+          <div class="detail-loan-id">LN-2024-00712 · Salary Plan</div>
+          <div class="detail-loan-name">Salary Loan</div>
+        </div>
+        <span class="status-badge active" style="font-size:12px;padding:6px 16px">Active</span>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-main">
+          <!-- LOAN FINANCIALS -->
+          <div class="info-card">
+            <div class="info-card-head">Loan Financials</div>
+            <div class="info-grid">
+              <div class="info-cell">
+                <div class="info-cell-label">Principal</div>
+                <div class="info-cell-val">₦300,000</div>
+              </div>
+              <div class="info-cell">
+                <div class="info-cell-label">Interest (6.5%)</div>
+                <div class="info-cell-val">₦78,000</div>
+              </div>
+              <div class="info-cell">
+                <div class="info-cell-label">Total Amount</div>
+                <div class="info-cell-val ember">₦378,000</div>
+              </div>
+              <div class="info-cell">
+                <div class="info-cell-label">Outstanding</div>
+                <div class="info-cell-val">₦225,000</div>
+              </div>
+              <div class="info-cell">
+                <div class="info-cell-label">Tenor</div>
+                <div class="info-cell-val">12 months</div>
+              </div>
+              <div class="info-cell">
+                <div class="info-cell-label">Monthly Payment</div>
+                <div class="info-cell-val">₦35,000</div>
+                <div class="info-cell-sub">Due 31st monthly</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- REPAYMENT SCHEDULE -->
+          <div class="info-card">
+            <div class="info-card-head">
+              Repayment Schedule
+              <span class="status-badge" style="background:var(--success-glow);color:var(--success);font-size:11px">6 of 12 paid</span>
+            </div>
+            <table class="repay-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Due Date</th>
+                  <th>Opening Balance</th>
+                  <th>Amount Due</th>
+                  <th>Closing Balance</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="repay-row-paid"><td><span class="td-mono" style="color:var(--text3)">01</span></td><td>31 Mar 2024</td><td class="td-mono">₦378,000</td><td class="td-mono">₦35,000</td><td class="td-mono">₦343,000</td><td><span class="status-badge closed">Paid</span></td></tr>
+                <tr class="repay-row-paid"><td><span class="td-mono" style="color:var(--text3)">02</span></td><td>30 Apr 2024</td><td class="td-mono">₦343,000</td><td class="td-mono">₦35,000</td><td class="td-mono">₦308,000</td><td><span class="status-badge closed">Paid</span></td></tr>
+                <tr class="repay-row-paid"><td><span class="td-mono" style="color:var(--text3)">03</span></td><td>31 May 2024</td><td class="td-mono">₦308,000</td><td class="td-mono">₦35,000</td><td class="td-mono">₦273,000</td><td><span class="status-badge closed">Paid</span></td></tr>
+                <tr class="repay-row-paid"><td><span class="td-mono" style="color:var(--text3)">04</span></td><td>30 Jun 2024</td><td class="td-mono">₦273,000</td><td class="td-mono">₦35,000</td><td class="td-mono">₦238,000</td><td><span class="status-badge closed">Paid</span></td></tr>
+                <tr class="repay-row-paid"><td><span class="td-mono" style="color:var(--text3)">05</span></td><td>31 Jul 2024</td><td class="td-mono">₦238,000</td><td class="td-mono">₦35,000</td><td class="td-mono">₦203,000</td><td><span class="status-badge closed">Paid</span></td></tr>
+                <tr class="repay-row-paid"><td><span class="td-mono" style="color:var(--text3)">06</span></td><td>31 Aug 2024</td><td class="td-mono">₦203,000</td><td class="td-mono">₦35,000</td><td class="td-mono">₦168,000</td><td><span class="status-badge closed">Paid</span></td></tr>
+                <tr style="background:rgba(249,115,22,0.04)"><td><span class="td-mono" style="color:var(--ember)">07</span></td><td style="color:var(--ember);font-weight:500">31 Mar 2026</td><td class="td-mono">₦168,000</td><td class="td-mono" style="color:var(--ember)">₦35,000</td><td class="td-mono">₦133,000</td><td><span class="status-badge pending">Due</span></td></tr>
+                <tr><td><span class="td-mono" style="color:var(--text3)">08</span></td><td style="color:var(--text3)">30 Apr 2026</td><td class="td-mono" style="color:var(--text3)">₦133,000</td><td class="td-mono" style="color:var(--text3)">₦35,000</td><td class="td-mono" style="color:var(--text3)">₦98,000</td><td><span class="status-badge closed">Pending</span></td></tr>
+                <tr><td><span class="td-mono" style="color:var(--text3)">09</span></td><td style="color:var(--text3)">31 May 2026</td><td class="td-mono" style="color:var(--text3)">₦98,000</td><td class="td-mono" style="color:var(--text3)">₦35,000</td><td class="td-mono" style="color:var(--text3)">₦63,000</td><td><span class="status-badge closed">Pending</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- RIGHT: DIAL + INFO -->
+        <div>
+          <div class="dial-card" style="margin-bottom:var(--s4)">
+            <div class="dial-wrap">
+              <svg class="dial-svg" width="160" height="160" viewBox="0 0 160 160">
+                <circle class="dial-track" cx="80" cy="80" r="65"/>
+                <circle class="dial-fill" cx="80" cy="80" r="65" style="stroke-dashoffset: 156"/>
+              </svg>
+              <div class="dial-center">
+                <div class="dial-pct">58%</div>
+                <div class="dial-pct-label">Repaid</div>
+              </div>
+            </div>
+            <div class="dial-stats">
+              <div class="dial-stat-item">
+                <div class="dial-stat-val" style="color:var(--success)">₦153K</div>
+                <div class="dial-stat-label">Paid</div>
+              </div>
+              <div class="dial-stat-item">
+                <div class="dial-stat-val" style="color:var(--ember)">₦225K</div>
+                <div class="dial-stat-label">Remaining</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="info-card">
+            <div class="info-card-head">Loan Timeline</div>
+            <div style="padding:var(--s4) var(--s5)">
+              <div style="display:flex;flex-direction:column;gap:var(--s4)">
+                <div style="display:flex;gap:var(--s3);align-items:flex-start">
+                  <div style="width:8px;height:8px;border-radius:50%;background:var(--success);margin-top:4px;flex-shrink:0"></div>
+                  <div>
+                    <div style="font-size:12px;font-weight:500;color:var(--text)">Loan Disbursed</div>
+                    <div style="font-size:11px;color:var(--text3)">1 March 2024</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:var(--s3);align-items:flex-start">
+                  <div style="width:8px;height:8px;border-radius:50%;background:var(--ember);margin-top:4px;flex-shrink:0;animation:pulse 1.5s infinite"></div>
+                  <div>
+                    <div style="font-size:12px;font-weight:500;color:var(--text)">Payment 7 Due</div>
+                    <div style="font-size:11px;color:var(--ember)">31 March 2026 · ₦35,000</div>
+                  </div>
+                </div>
+                <div style="display:flex;gap:var(--s3);align-items:flex-start">
+                  <div style="width:8px;height:8px;border-radius:50%;background:var(--border2);margin-top:4px;flex-shrink:0"></div>
+                  <div>
+                    <div style="font-size:12px;font-weight:500;color:var(--text2)">Loan Matures</div>
+                    <div style="font-size:11px;color:var(--text3)">28 February 2025</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+  SCREEN: NEW LOAN
+  ═══════════════════════════════════════════════════════════════════════ -->
+<div class="screen dashboard-screen" id="screen-new-loan">
+  <div class="sidebar">
+    <div class="sidebar-brand">
+      <div class="sidebar-brand-mark"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+      <div class="sidebar-brand-text">Ezzymeans</div>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Main</div>
+      <ul class="sidebar-nav">
+        <li><div class="nav-item" onclick="showScreen('dashboard')"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>Overview</div></li>
+        <li><div class="nav-item" onclick="showScreen('loan-detail')"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>My Loans<span class="nav-badge">2</span></div></li>
+        <li><div class="nav-item"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Transactions</div></li>
+        <li><div class="nav-item active"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Apply for Loan</div></li>
+      </ul>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-chip"><div class="user-avatar">AJ</div><div class="user-info"><div class="user-name">Adebayo Johnson</div><div class="user-role">Salary · Active</div></div></div>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="topbar">
+      <div class="topbar-title">Apply for <span>New Loan</span></div>
+    </div>
+
+    <div class="new-loan-content">
+      <div class="new-loan-head">
+        <div class="new-loan-title">Choose your <em style="font-style:italic;color:var(--ember)">plan.</em></div>
+        <div class="new-loan-sub">Select the loan type that matches your employment status to get started.</div>
+      </div>
+
+      <!-- PLAN SELECTOR -->
+      <div class="plan-selector">
+        <div class="plan-card selected" onclick="selectPlan(this)">
+          <div class="plan-check">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <div class="plan-icon salary">💼</div>
+          <div class="plan-name">Salary Earner</div>
+          <div class="plan-range">₦30,000 – ₦1,000,000</div>
+          <div class="plan-desc">For full-time employed individuals receiving monthly salary via bank transfer.</div>
+        </div>
+        <div class="plan-card" onclick="selectPlan(this)">
+          <div class="plan-check"></div>
+          <div class="plan-icon corper">🎓</div>
+          <div class="plan-name">Corps Member</div>
+          <div class="plan-range">₦10,000 – ₦200,000</div>
+          <div class="plan-desc">Exclusively for NYSC corps members currently serving their one year.</div>
+        </div>
+        <div class="plan-card" onclick="selectPlan(this)">
+          <div class="plan-check"></div>
+          <div class="plan-icon pensioner">🏛️</div>
+          <div class="plan-name">Pensioner</div>
+          <div class="plan-range">₦30,000 – ₦400,000</div>
+          <div class="plan-desc">Designed for retirees and pension earners with a steady monthly income.</div>
+        </div>
+      </div>
+
+      <div class="loan-form-grid">
+        <!-- FORM -->
+        <div class="loan-form">
+          <div class="form-row">
+            <div class="field-group">
+              <label class="field-label">Loan Amount</label>
+              <div class="amount-input-wrap">
+                <span class="amount-prefix">₦</span>
+                <input class="field-input" type="text" value="250,000" oninput="calcLoan(this)">
+              </div>
+              <div class="form-hint">Min ₦30,000 · Max ₦1,000,000</div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">Tenor (Months)</label>
+              <select class="field-input" onchange="calcLoan(this)">
+                <option>3 months</option>
+                <option>6 months</option>
+                <option selected>9 months</option>
+                <option>12 months</option>
+              </select>
+              <div class="form-hint">Up to 12 months for salary plan</div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">Purpose / Description</label>
+            <textarea class="field-input" rows="3" placeholder="Briefly describe the purpose of this loan (e.g. Home renovation, Medical bills, Business capital)..." style="resize:vertical;line-height:1.6"></textarea>
+          </div>
+
+          <div style="background:var(--ember-glow2);border:1px solid rgba(249,115,22,0.2);border-radius:var(--r-sm);padding:var(--s4) var(--s5)">
+            <div style="font-size:12px;font-weight:600;color:var(--ember);margin-bottom:4px">🔒 Your information is secure</div>
+            <div style="font-size:12px;color:var(--text2);line-height:1.6">Loan terms are calculated at a flat 6.5% interest rate. Your repayments are fixed and deducted directly from your salary account. No hidden fees.</div>
+          </div>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="loan-summary-sticky">
+          <div class="summary-card">
+            <div class="summary-head">Loan Summary</div>
+            <div class="summary-body">
+              <div class="summary-row">
+                <span class="summary-row-label">Plan Type</span>
+                <span class="summary-row-val"><span class="loan-plan salary">Salary</span></span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row-label">Principal</span>
+                <span class="summary-row-val" id="sum-principal">₦250,000</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row-label">Interest (6.5% flat)</span>
+                <span class="summary-row-val" id="sum-interest">₦16,250</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row-label">Tenor</span>
+                <span class="summary-row-val">9 months</span>
+              </div>
+              <div class="summary-row">
+                <span class="summary-row-label">Monthly Payment</span>
+                <span class="summary-row-val" id="sum-monthly">₦29,583</span>
+              </div>
+              <div class="summary-row total">
+                <span class="summary-row-label">Total Repayable</span>
+                <span class="summary-row-val" id="sum-total">₦266,250</span>
+              </div>
+            </div>
+            <div style="padding:0 var(--s6) var(--s6)">
+              <button class="summary-submit">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+                Submit Application
+              </button>
+              <div style="text-align:center;margin-top:var(--s3);font-size:11px;color:var(--text3)">You'll receive a confirmation within 24 hours</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Screen navigation
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.proto-tab').forEach(t => t.classList.remove('active'));
+  const screen = document.getElementById('screen-' + name);
+  if (screen) screen.classList.add('active');
+  const tabs = document.querySelectorAll('.proto-tab');
+  tabs.forEach(t => {
+    if (t.textContent.toLowerCase().replace(/\s+/g,'').includes(name.replace('-',''))) {
+      t.classList.add('active');
+    }
+  });
+}
+
+// Plan card selection
+function selectPlan(el) {
+  document.querySelectorAll('.plan-card').forEach(c => {
+    c.classList.remove('selected');
+    c.querySelector('.plan-check').innerHTML = '';
+  });
+  el.classList.add('selected');
+  el.querySelector('.plan-check').innerHTML = '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>';
+}
+
+// Live loan calculator
+function calcLoan(el) {
+  // simplified
+  const principal = 250000;
+  const interest = principal * 0.065;
+  const total = principal + interest;
+  const monthly = total / 9;
+  document.getElementById('sum-principal').textContent = '₦' + principal.toLocaleString();
+  document.getElementById('sum-interest').textContent = '₦' + Math.round(interest).toLocaleString();
+  document.getElementById('sum-total').textContent = '₦' + Math.round(total).toLocaleString();
+  document.getElementById('sum-monthly').textContent = '₦' + Math.round(monthly).toLocaleString();
+}
+
+// Clock
+function updateClock() {
+  const el = document.getElementById('clock');
+  if (el) {
+    const now = new Date();
+    let h = now.getHours(), m = now.getMinutes();
+    const ampm = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    el.textContent = h + ':' + String(m).padStart(2,'0') + ' ' + ampm;
+  }
+}
+updateClock();
+setInterval(updateClock, 1000);
+</script>
+</body>
+</html>

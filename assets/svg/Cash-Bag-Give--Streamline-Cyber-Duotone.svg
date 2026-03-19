@@ -1,0 +1,15 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M29.8001 22.4501H30.6167L32.2501 20.0001L31.4334 17.5501L33.0667 15.1001L31.4334 12.6501L33.0667 10.2001L31.4334 7.75013H28.1667L31.4334 1.2168H20.0001L21.4701 4.15679L17.5501 6.11679L15.1001 11.0168L9.3834 12.6501V11.0168H4.4834V22.4501H9.3834V20.8168L20.8167 22.4501L15.9167 27.3501V35.5168L25.7167 38.7835L35.5167 35.5168V27.3501L29.8001 22.4501Z" fill="white"/>
+<path d="M15.9166 32.2485V35.5169L25.7166 38.7835L35.5166 35.5169V32.2485L25.7166 35.5152L15.9166 32.2485Z" fill="#BBD8FF"/>
+<path d="M9.3834 13.4668H4.4834V22.4501H9.3834V13.4668Z" fill="#BBD8FF"/>
+<path d="M22.0416 5.2998L23.2666 7.7498H28.1666L29.3916 5.2998H22.0416Z" fill="#BBD8FF"/>
+<path d="M27.3501 27.3501H24.0834L23.2667 28.9834L24.0834 30.6168H27.3501L28.1667 32.2501L27.3501 33.8834H24.0834" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25.7167 27.3501V25.7168" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M25.7167 35.5166V33.8833" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M30.6166 22.4502H20.8166L9.3833 20.8169" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M23.2667 7.75H31.4334L33.0667 10.2L31.4334 12.65L33.0667 15.1L31.4334 17.55L32.2501 20L30.6167 22.45" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.3833 12.6501L15.1 11.0167L17.55 6.11674L21.47 4.15674" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M9.3834 11.0166H4.4834V22.4499H9.3834V11.0166Z" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M29.8 22.4502L35.5166 27.3502V35.5169L25.7166 38.7835L15.9166 35.5169V27.3502L20.8166 22.4502" stroke="#1E3A8A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M20 1.2168L23.2667 7.75013H28.1667L31.4333 1.2168H20Z" stroke="#1E3A8A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
